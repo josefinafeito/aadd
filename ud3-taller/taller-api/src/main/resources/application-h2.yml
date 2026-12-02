@@ -1,0 +1,12 @@
+# Sin Docker: la base de datos es un fichero H2 dentro del proyecto (carpeta datos-h2/), en modo PostgreSQL.
+# Mismas migraciones de Flyway y mismos datos iniciales. Se combina con jpa o jdbc:
+#   mvn spring-boot:run -Dspring-boot.run.profiles=jpa,h2
+# Las tablas se miran en http://localhost:8080/h2-console  (JDBC URL: la de abajo, entera · usuario sa · sin contraseña)
+spring:
+  datasource:
+    url: jdbc:h2:file:./datos-h2/taller;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true

@@ -23,6 +23,13 @@ mvn spring-boot:run -Dspring-boot.run.profiles=jdbc    # la MISMA API sobre el r
 mvn test                              # 14 pruebas × 2 perfiles, con H2, sin Docker
 ```
 
+**Sin Docker** (equipos donde no funciona): el mismo servidor con H2, una base de datos dentro del proyecto
+(carpeta `datos-h2/`), con las mismas migraciones y los mismos datos:
+
+```bash
+mvn spring-boot:run -Dspring-boot.run.profiles=jpa,h2     # o jdbc,h2 · tablas en http://localhost:8080/h2-console
+```
+
 La primera vez Maven descarga Spring Boot: minutos. Si la tabla `reserva` está vacía al arrancar,
 carga las 180 reservas de la UD1 (`datos/reservas.json`).
 
